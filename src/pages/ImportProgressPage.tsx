@@ -212,7 +212,7 @@ export function ImportProgressPage() {
               </p>
               {job.errors.map((err, i) => (
                 <p key={i} className="text-caption text-[var(--error)]/80">
-                  {err}
+                  {typeof err === 'string' ? err : `${err.recordingId}: ${err.error}`}
                 </p>
               ))}
             </div>

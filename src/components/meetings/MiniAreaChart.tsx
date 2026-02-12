@@ -1,6 +1,6 @@
 import { useMemo, useId } from 'react'
 import { motion } from 'framer-motion'
-import { AreaChart, Area, ResponsiveContainer, XAxis, Tooltip } from 'recharts'
+import { AreaChart, Area, ResponsiveContainer, Tooltip } from 'recharts'
 import type { MonthlyCount } from '@/types/meeting'
 
 interface MiniAreaChartProps {

@@ -7,7 +7,6 @@ import { SpeakerChart } from './SpeakerChart'
 import { TranscriptViewer } from './TranscriptViewer'
 import type { Meeting } from '@/types/meeting'
 import { formatShortDate } from '@/lib/format'
-import { cn } from '@/lib/utils'
 
 interface MeetingExpandedDetailProps {
   meeting: Meeting

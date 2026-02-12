@@ -10,6 +10,8 @@ React frontend for the recap internal consulting org tool: connect Fathom, revie
 
 ## Setup
 
+### Local Development
+
 ```bash
 make install
 make env
@@ -19,15 +21,57 @@ make dev
 
 Or with npm: `npm install`, `cp env.example .env.development`, `npm run dev`.
 
+The app will be available at: **http://localhost:5173**
+
+### Docker
+
+#### Build and Run
+
+```bash
+# Build Docker image
+make docker-build
+
+# Run container
+make docker-run
+```
+
+Or use docker-compose:
+
+```bash
+# Set API URL (optional, defaults to http://localhost:8080/api/v1)
+export VITE_API_BASE_URL=http://your-api-url/api/v1
+
+# Start container
+make docker-up
+
+# View logs
+make docker-logs
+
+# Stop container
+make docker-down
+```
+
+**Access the application at: http://localhost:3000**
+
+The Docker setup uses a multi-stage build with Nginx to serve the production build.
+
 ## Makefile
 
+### Development
 - `make install` — install dependencies
 - `make env` — copy env.example to .env.development
-- `make dev` — run dev server
+- `make dev` — run dev server (http://localhost:5173)
 - `make build` — production build
 - `make lint` — run ESLint
 - `make preview` — preview production build
 - `make clean` — remove node_modules and dist
+
+### Docker
+- `make docker-build` — build Docker image
+- `make docker-run` — run Docker container (http://localhost:3000)
+- `make docker-up` — start with docker-compose (http://localhost:3000)
+- `make docker-down` — stop docker-compose
+- `make docker-logs` — view docker-compose logs
 
 ## Build
 
