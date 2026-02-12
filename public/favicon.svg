@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 32" fill="none">
+  <!-- One Text (White) -->
+  <text x="0" y="22" font-family="system-ui, -apple-system, 'Segoe UI', 'Inter', sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" letter-spacing="-0.3px">
+    One
+  </text>
+  
+  <!-- Stylized N with upward arrow (Blue) - right stroke replaced with upward arrow -->
+  <g transform="translate(42, 4)">
+    <!-- Left vertical stroke of N -->
+    <line x1="0" y1="4" x2="0" y2="20" stroke="#007AFF" stroke-width="3.5" stroke-linecap="round"/>
+    
+    <!-- Diagonal stroke of N -->
+    <line x1="0" y1="4" x2="10" y2="20" stroke="#007AFF" stroke-width="3.5" stroke-linecap="round"/>
+    
+    <!-- Right side: starts at bottom, goes up, then arrow pointing upward -->
+    <path d="M 10 20 L 10 10 L 14 6" stroke="#007AFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- Upward arrow tip -->
+    <path d="M 12 8 L 14 6 L 16 8" stroke="#007AFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- Arrow extends slightly above N height -->
+    <line x1="14" y1="6" x2="14" y2="2" stroke="#007AFF" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  
+  <!-- R Letter (White) -->
+  <text x="62" y="22" font-family="system-ui, -apple-system, 'Segoe UI', 'Inter', sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" letter-spacing="-0.3px">
+    R
+  </text>
+</svg>

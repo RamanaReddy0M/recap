@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 32" fill="none">
+  <!-- One2 Text (White, Bold) -->
+  <text x="0" y="24" font-family="system-ui, -apple-system, 'Segoe UI', 'Inter', sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" letter-spacing="-0.3px">
+    One2
+  </text>
+  
+  <!-- N Letter (Blue, Bold) - slight space after "2" -->
+  <text x="56" y="24" font-family="system-ui, -apple-system, 'Segoe UI', 'Inter', sans-serif" font-size="22" font-weight="700" fill="#007AFF" letter-spacing="-0.3px">
+    N
+  </text>
+  
+  <!-- Circular Arrow Icon (Blue) - positioned between One2N and Recap -->
+  <!-- Complete circle with clear arrow inside -->
+  <g transform="translate(76, 8)">
+    <!-- Circle outline -->
+    <circle cx="8" cy="8" r="8" stroke="#007AFF" stroke-width="2.5" fill="none"/>
+    
+    <!-- Arrow path inside circle: starts bottom-left, curves clockwise, ends with arrowhead -->
+    <path 
+      d="M 4 12 A 4 4 0 1 1 8 4" 
+      stroke="#007AFF" 
+      stroke-width="2.5" 
+      stroke-linecap="round" 
+      fill="none"
+    />
+    <!-- Clear arrowhead pointing bottom-right -->
+    <path 
+      d="M 7 5 L 8 4 L 9 5" 
+      stroke="#007AFF" 
+      stroke-width="2.5" 
+      stroke-linecap="round" 
+      stroke-linejoin="round" 
+      fill="none"
+    />
+    <!-- Arrow tip line pointing down-right -->
+    <line x1="8" y1="4" x2="9.5" y2="6" stroke="#007AFF" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Recap Text (Light Grey #A1A1AA, Regular weight) -->
+  <text x="98" y="24" font-family="system-ui, -apple-system, 'Segoe UI', 'Inter', sans-serif" font-size="22" font-weight="400" fill="#A1A1AA" letter-spacing="-0.3px">
+    Recap
+  </text>
+</svg>
