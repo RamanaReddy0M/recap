@@ -20,19 +20,23 @@ export function FilterDropdown({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        style={{
+          color: value ? 'var(--text-primary)' : 'var(--text-secondary)',
+          backgroundColor: value ? 'var(--bg-surface)' : 'var(--bg-surface)',
+        }}
         className={cn(
-          'appearance-none pl-3 pr-8 py-1.5 rounded-lg text-sm min-w-[140px]',
+          'appearance-none pl-3 pr-8 py-1.5 rounded-lg text-sm min-w-[140px] font-medium',
           'bg-[var(--bg-surface)] border border-[var(--border-subtle)]',
-          'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-raised)]',
+          'hover:bg-[var(--bg-surface-raised)]',
           'focus:ring-1 focus:ring-[var(--accent)] focus:border-[var(--accent)] outline-none',
           'cursor-pointer transition-colors duration-150',
           value &&
-            'border-[var(--accent)]/30 bg-[var(--accent)]/5 text-[var(--text-primary)]'
+            'border-[var(--accent)]/50 bg-[var(--accent)]/10 font-semibold'
         )}
       >
-        <option value="">{placeholder}</option>
+        <option value="" style={{ color: 'var(--text-secondary)', backgroundColor: 'var(--bg-surface)' }}>{placeholder}</option>
         {options.map((opt) => (
-          <option key={opt} value={opt}>
+          <option key={opt} value={opt} style={{ color: 'var(--text-primary)', backgroundColor: 'var(--bg-surface)' }}>
             {opt}
           </option>
         ))}

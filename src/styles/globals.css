@@ -156,3 +156,24 @@ body {
 .rdp-root .rdp-dropdown_root .rdp-caption_label {
   color: var(--text-primary);
 }
+
+/* Ensure select elements always show text color and dark background */
+select {
+  color: inherit;
+  background-color: var(--bg-surface) !important;
+}
+
+select option {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-surface) !important;
+}
+
+select:not([value=""]) {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-surface) !important;
+}
+
+/* Override browser default white background for select dropdowns */
+select:focus {
+  background-color: var(--bg-surface) !important;
+}

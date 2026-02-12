@@ -37,12 +37,16 @@ export function HistoryFilters({
       <select
         value={status}
         onChange={(e) => onFilterChange('status', e.target.value)}
+        style={{
+          color: status ? 'var(--text-primary)' : 'var(--text-secondary)',
+          backgroundColor: status ? 'var(--bg-surface)' : 'var(--bg-surface)',
+        }}
         className={cn(
-          'appearance-none pl-3 pr-8 py-1.5 rounded-lg text-sm',
+          'appearance-none pl-3 pr-8 py-1.5 rounded-lg text-sm font-medium',
           'bg-[var(--bg-surface)] border border-[var(--border-subtle)]',
-          'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-raised)]',
+          'hover:bg-[var(--bg-surface-raised)]',
           'cursor-pointer outline-none focus:ring-1 focus:ring-[var(--accent)]',
-          status && 'border-[var(--accent)]/30 bg-[var(--accent)]/5 text-[var(--text-primary)]'
+          status && 'border-[var(--accent)]/50 bg-[var(--accent)]/10 font-semibold'
         )}
       >
         <option value="">All statuses</option>
