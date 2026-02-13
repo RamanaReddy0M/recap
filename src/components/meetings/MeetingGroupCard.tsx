@@ -21,7 +21,7 @@ export function MeetingGroupCard({ group }: MeetingGroupCardProps) {
 
   const handleExportClick = async (e: React.MouseEvent) => {
     e.stopPropagation()
-    await exportMeetings(group.title)
+    await exportMeetings(group.title, 'md')
   }
 
   return (

@@ -1,11 +1,17 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Search } from 'lucide-react'
-import { listMeetings, getFilterValues, exportMeetings } from '@/api'
+import { ArrowLeft, Search, Download, Loader2, ChevronDown } from 'lucide-react'
+import { listMeetings, getFilterValues, exportMeetings, type ExportFormat } from '@/api'
 import { MeetingFilters } from './MeetingFilters'
 import { MeetingSessionRow } from './MeetingSessionRow'
-import { ExportButton } from './ExportButton'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import { cn } from '@/lib/utils'
 import { EmptyState } from './EmptyState'
 import { SessionsTableSkeleton } from './SessionsTableSkeleton'
 import { TablePagination, PAGE_SIZES } from './TablePagination'
@@ -36,6 +42,9 @@ export function SessionsView() {
   } | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [exportingFormat, setExportingFormat] = useState<ExportFormat | null>(
+    null
+  )
 
   useEffect(() => {
     getFilterValues()
@@ -191,10 +200,58 @@ export function SessionsView() {
             )}
           </p>
           {total > 0 && (
-            <ExportButton
-              onClick={() => exportMeetings(title || undefined)}
-              label="Export"
-            />
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  disabled={!!exportingFormat}
+                  className={cn(
+                    'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm',
+                    'bg-transparent border border-[var(--border-subtle)]',
+                    'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-raised)]',
+                    'transition-colors duration-150',
+                    'disabled:opacity-50 disabled:cursor-not-allowed'
+                  )}
+                >
+                  {exportingFormat ? (
+                    <Loader2 size={14} className="animate-spin" />
+                  ) : (
+                    <Download size={14} />
+                  )}
+                  Export
+                  <ChevronDown size={14} className="opacity-60" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem
+                  onSelect={() => {
+                    setExportingFormat('md')
+                    exportMeetings(title || undefined, 'md')
+                      .finally(() => setExportingFormat(null))
+                  }}
+                >
+                  Markdown (.md)
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onSelect={() => {
+                    setExportingFormat('json')
+                    exportMeetings(title || undefined, 'json')
+                      .finally(() => setExportingFormat(null))
+                  }}
+                >
+                  JSON
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onSelect={() => {
+                    setExportingFormat('pdf')
+                    exportMeetings(title || undefined, 'pdf')
+                      .finally(() => setExportingFormat(null))
+                  }}
+                >
+                  PDF
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           )}
         </div>
       </div>
